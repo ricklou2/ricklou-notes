@@ -1,0 +1,45 @@
+import java.util.Date;
+
+CREATE TABLE IF NOT EXISTS NoteMetadata(
+    metadataId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    title TEXT NOT NULL,
+    date INTEGER AS Date NOT NULL,
+    hasDraft INTEGER AS Boolean NOT NULL,
+    pinned INTEGER AS Boolean NOT NULL DEFAULT 0
+);
+
+update:
+INSERT OR REPLACE INTO NoteMetadata(metadataId, title, date, hasDraft, pinned) VALUES ?;
+
+insert:
+INSERT OR REPLACE INTO NoteMetadata(title, date, hasDraft, pinned) VALUES ?;
+
+delete:
+DELETE FROM NoteMetadata WHERE metadataId = :id;
+
+deleteMultiple:
+DELETE FROM NoteMetadata WHERE metadataId IN ?;
+
+getUnsorted:
+SELECT * FROM NoteMetadata;
+
+getSortedByDateDescending:
+SELECT * FROM NoteMetadata ORDER BY pinned DESC, date DESC;
+
+getSortedByDateAscending:
+SELECT * FROM NoteMetadata ORDER BY pinned DESC, date ASC;
+
+get:
+SELECT * FROM NoteMetadata WHERE metadataId = :id;
+
+getDraftId:
+SELECT metadataId FROM NoteMetadata WHERE hasDraft = 1;
+
+getIndex:
+SELECT last_insert_rowid();
+
+setPinned:
+UPDATE NoteMetadata SET pinned = :pinned WHERE metadataId = :id;
+
+setPinnedMultiple:
+UPDATE NoteMetadata SET pinned = :pinned WHERE metadataId IN ?;
